@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101411">
+  <meta name="description" content="Оконная фурнитура, комплектующие WDS, окна, двери, москитные сетки, подоконники и отливы.">
+  <title>WINDOW SYSTEMS — Окна и комплектующие</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">
+    <span class="pulse"></span>
+    Комплектующие, фурнитура и оконные системы
+    <span class="announcement-right">ПМР · МОЛДОВА</span>
+  </div>
+
+  <header class="header">
+    <a class="brand" href="#">
+      <span class="brand-mark">W<span>.</span></span>
+      <span class="brand-name">WINDOW<span>SYSTEMS</span></span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#catalog">Каталог</a>
+      <a href="#profiles">Профили WDS</a>
+      <a href="#services">Услуги</a>
+      <a href="#delivery">Доставка</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="phone-link" href="tel:+37377772473">+373 777 72 473</a>
+      <button class="cart-button" id="openCart" aria-label="Открыть корзину">
+        <span class="cart-icon">▱</span>
+        <span>Корзина</span>
+        <b id="cartCount">0</b>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Меню">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> МАГАЗИН ОКОННЫХ СИСТЕМ И КОМПЛЕКТУЮЩИХ</div>
+        <h1>Точные детали.<br>Надёжные <em>решения.</em></h1>
+        <p class="hero-description">
+          Всё для окон и дверей в одном месте. Фурнитура, механизмы,
+          профили WDS и комплектующие для профессионалов и дома.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#catalog">Перейти в каталог <span>↗</span></a>
+          <a class="button button-ghost" href="#services">Наши услуги</a>
+        </div>
+        <div class="hero-proof">
+          <div><strong>WDS</strong><span>Оконные профили</span></div>
+          <div><strong>01—08</strong><span>Категорий товаров</span></div>
+          <div><strong>PMR / MD</strong><span>Регион обслуживания</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-label label-top">WINDOW TECHNOLOGY <span>✳</span></div>
+        <div class="window-scene">
+          <div class="window-shadow"></div>
+          <div class="window-frame">
+            <div class="window-glass">
+              <div class="glass-shine"></div>
+              <div class="glass-reflection"></div>
+            </div>
+            <div class="window-divider"></div>
+            <div class="window-handle"><i></i></div>
+            <div class="frame-depth"></div>
+          </div>
+          <div class="profile-chip">
+            <span class="chip-dot"></span>
+            <span><b>WDS SYSTEM</b><small>ENGINEERED FOR COMFORT</small></span>
+          </div>
+        </div>
+        <div class="visual-label label-bottom">DESIGNED FOR EVERY DETAIL <span>↗</span></div>
+        <div class="visual-index">01 <span>/</span> 08</div>
+      </div>
+      <div class="hero-bottom-line"></div>
+    </section>
+
+    <section class="benefits">
+      <div><span class="benefit-icon">◇</span><span><b>Комплектующие</b><small>Для окон и дверей</small></span></div>
+      <div><span class="benefit-icon">⌖</span><span><b>Подбор деталей</b><small>Поможем найти нужное</small></span></div>
+      <div><span class="benefit-icon">↗</span><span><b>Доставка и установка</b><small>По согласованию</small></span></div>
+      <div><span class="benefit-icon">◎</span><span><b>Заказ онлайн</b><small>Заявка через Telegram</small></span></div>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow dark-eyebrow"><span></span> НАШ АССОРТИМЕНТ</div>
+          <h2>Всё начинается<br>с <em>правильной детали.</em></h2>
+        </div>
+        <p>Выбирайте нужную категорию. Если не нашли комплектующую — отправьте нам запрос, и мы поможем с подбором.</p>
+      </div>
+
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card active" data-category="all">
+          <span class="category-number">01 / ALL</span><span class="category-symbol">▦</span>
+          <strong>Весь каталог</strong><small>Все товары и комплектующие</small><span class="category-arrow">↗</span>
+        </button>
+        <button class="category-card" data-category="hardware">
+          <span class="category-number">02 / HARDWARE</span><span class="category-symbol">⌘</span>
+          <strong>Фурнитура</strong><small>Ручки, замки, петли, механизмы</small><span class="category-arrow">↗</span>
+        </button>
+        <button class="category-card" data-category="profiles">
+          <span class="category-number">03 / WDS</span><span class="category-symbol">▤</span>
+          <strong>Профили WDS</strong><small>5 камер, 6 камер, 7 серия</small><span class="category-arrow">↗</span>
+        </button>
+        <button class="category-card" data-category="screens">
+          <span class="category-number">04 / SCREENS</span><span class="category-symbol">▧</span>
+          <strong>Москитные сетки</strong><small>Сетки и комплектующие</small><span class="category-arrow">↗</span>
+        </button>
+        <button class="category-card" data-category="sills">
+          <span class="category-number">05 / SILLS</span><span class="category-symbol">▱</span>
+          <strong>Подоконники</strong><small>Заглушки и соединители</small><span class="category-arrow">↗</span>
+        </button>
+        <button class="category-card" data-category="flashings">
+          <span class="category-number">06 / FLASHINGS</span><span class="category-symbol">⌁</span>
+          <strong>Отливы</strong><small>Профили и аксессуары</small><span class="category-arrow">↗</span>
+        </button>
+        <button class="category-card" data-category="doors">
+          <span class="category-number">07 / DOORS</span><span class="category-symbol">▯</span>
+          <strong>Окна и двери</strong><small>Изготовление под заказ</small><span class="category-arrow">↗</span>
+        </button>
+        <button class="category-card" data-category="gates">
+          <span class="category-number">08 / GATES</span><span class="category-symbol">▥</span>
+          <strong>Ворота и роллеты</strong><small>Секционные ворота, роллеты</small><span class="category-arrow">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="featured-section" id="featured">
+      <div class="featured-top">
+        <div>
+          <div class="eyebrow"><span></span> ПОДБОР ДЛЯ ВАШЕГО ПРОЕКТА</div>
+          <h2>Популярные <em>направления</em></h2>
+        </div>
+        <div class="catalog-tools">
+          <label class="search-box">
+            <span>⌕</span>
+            <input type="search" id="searchInput" placeholder="Найти товар или деталь...">
+            <kbd>⌕</kbd>
+          </label>
+        </div>
+      </div>
+
+      <div class="filter-row" id="filterRow">
+        <button class="filter active" data-category="all">Все товары</button>
+        <button class="filter" data-category="hardware">Фурнитура</button>
+        <button class="filter" data-category="profiles">WDS</button>
+        <button class="filter" data-category="screens">Москитные сетки</button>
+        <button class="filter" data-category="sills">Подоконники</button>
+        <button class="filter" data-category="flashings">Отливы</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>Ничего не найдено. Попробуйте изменить запрос.</div>
+      <p class="catalog-note">Каталог находится в разработке. Ассортимент, характеристики, цены и наличие будут добавлены после получения прайс-листов.</p>
+    </section>
+
+    <section class="profile-section" id="profiles">
+      <div class="profile-copy">
+        <div class="eyebrow"><span></span> ОКОННЫЕ ПРОФИЛЬНЫЕ СИСТЕМЫ</div>
+        <h2>Система WDS.<br><em>Ваш выбор.</em></h2>
+        <p>Подберём профильную систему под задачу: от комплектации окон до заказа готовых конструкций.</p>
+        <div class="profile-options">
+          <div><b>WDS 5</b><span>5-камерная система</span><i>↗</i></div>
+          <div><b>WDS 6</b><span>6-камерная система</span><i>↗</i></div>
+          <div><b>WDS 7</b><span>7 серия</span><i>↗</i></div>
+        </div>
+        <a class="button button-primary" href="https://t.me/solei3337" target="_blank" rel="noopener">Запросить консультацию ↗</a>
+      </div>
+      <div class="profile-art">
+        <div class="profile-art-glow"></div>
+        <div class="profile-cross">
+          <div class="cross-outer">
+            <div class="cross-inner">
+              <div class="chamber chamber-a"></div><div class="chamber chamber-b"></div>
+              <div class="chamber chamber-c"></div><div class="chamber chamber-d"></div>
+              <div class="chamber chamber-e"></div><div class="chamber chamber-f"></div>
+            </div>
+          </div>
+        </div>
+        <div class="profile-caption"><span>WDS PROFILE</span><b>ENGINEERING DETAIL / 01</b></div>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow"><span></span> НЕ ТОЛЬКО ПРОДАЖА</div><h2>Сервис и <em>установка.</em></h2></div>
+        <p>Помогаем поддерживать окна и двери в исправном состоянии. Опишите проблему — уточним возможность и стоимость работ.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card"><span>01</span><div class="service-icon">⌁</div><h3>Ремонт и регулировка</h3><p>Настройка прижима, устранение провисания, регулировка створок.</p><a href="https://t.me/solei3337" target="_blank" rel="noopener">Оставить заявку ↗</a></article>
+        <article class="service-card"><span>02</span><div class="service-icon">◈</div><h3>Замена уплотнителя</h3><p>Подбор и замена резины для окон и дверей.</p><a href="https://t.me/solei3337" target="_blank" rel="noopener">Оставить заявку ↗</a></article>
+        <article class="service-card"><span>03</span><div class="service-icon">⌑</div><h3>Замена фурнитуры</h3><p>Ручки, петли, замки и другие оконные механизмы.</p><a href="https://t.me/solei3337" target="_blank" rel="noopener">Оставить заявку ↗</a></article>
+        <article class="service-card"><span>04</span><div class="service-icon">▥</div><h3>Ворота и роллеты</h3><p>Секционные ворота, роллеты и алюминиевые калитки.</p><a href="https://t.me/solei3337" target="_blank" rel="noopener">Оставить заявку ↗</a></article>
+      </div>
+    </section>
+
+    <section class="delivery-section" id="delivery">
+      <div><div class="eyebrow"><span></span> ОТ ЗАПРОСА ДО РЕЗУЛЬТАТА</div><h2>Нужна деталь?<br><em>Найдём решение.</em></h2></div>
+      <div class="delivery-right"><p>Не знаете точное название комплектующей? Отправьте фотографию или описание. Поможем определить деталь и уточнить возможность заказа.</p><a class="button button-primary" href="https://t.me/solei3337" target="_blank" rel="noopener">Написать в Telegram ↗</a></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">W<span>.</span></span><span class="brand-name">WINDOW<span>SYSTEMS</span></span></a>
+    <p>Оконные системы, фурнитура и комплектующие.</p>
+    <div class="footer-links"><a href="tel:+37377772473">+373 777 72 473</a><a href="https://t.me/solei3337" target="_blank" rel="noopener">@solei3337</a></div>
+    <small>© 2026 WINDOW SYSTEMS. Демонстрационная версия магазина.</small>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина">
+    <div class="cart-header"><div><span class="eyebrow dark-eyebrow">ВАШ ЗАКАЗ</span><h2>Корзина <span id="drawerCount">0</span></h2></div><button id="closeCart" class="close-cart" aria-label="Закрыть">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <p>Цены и наличие подтвердим после получения заявки.</p>
+      <button class="button button-primary checkout-button" id="checkoutButton">Отправить запрос в Telegram ↗</button>
+      <small>Перед отправкой откроется Telegram. Проверьте текст и отправьте сообщение.</small>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

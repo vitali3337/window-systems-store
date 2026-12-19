@@ -1,0 +1,151 @@
+const products = [
+  {id:1,name:"Оконная ручка",category:"hardware",label:"ФУРНИТУРА",desc:"Ручки для ПВХ окон и балконных дверей.",symbol:"⌁"},
+  {id:2,name:"Петли и механизмы",category:"hardware",label:"ФУРНИТУРА",desc:"Комплектующие для оконных систем.",symbol:"⚙"},
+  {id:3,name:"Замки и запорные элементы",category:"hardware",label:"ФУРНИТУРА",desc:"Запорные механизмы и элементы фиксации.",symbol:"▣"},
+  {id:4,name:"Уплотнительная резина",category:"hardware",label:"КОМПЛЕКТУЮЩИЕ",desc:"Уплотнители для окон и дверей.",symbol:"〰"},
+  {id:5,name:"Профиль WDS 5 камер",category:"profiles",label:"WDS SYSTEM",desc:"Профильная система. Характеристики уточняются.",symbol:"▤"},
+  {id:6,name:"Профиль WDS 6 камер",category:"profiles",label:"WDS SYSTEM",desc:"Профильная система. Характеристики уточняются.",symbol:"▥"},
+  {id:7,name:"Москитная сетка",category:"screens",label:"МОСКИТНЫЕ СЕТКИ",desc:"Изготовление по размерам проёма.",symbol:"▦"},
+  {id:8,name:"Комплектующие для сеток",category:"screens",label:"АКСЕССУАРЫ",desc:"Полотно, профиль, уголки и крепления.",symbol:"▧"},
+  {id:9,name:"Подоконник ПВХ",category:"sills",label:"ПОДОКОННИКИ",desc:"Размеры, декоры и комплектующие под заказ.",symbol:"▱"},
+  {id:10,name:"Отлив оконный",category:"flashings",label:"ОТЛИВЫ",desc:"Оконные отливы и аксессуары.",symbol:"⌁"},
+  {id:11,name:"Окна WDS",category:"doors",label:"ОКНА И ДВЕРИ",desc:"Изготовление оконных конструкций под заказ.",symbol:"▣"},
+  {id:12,name:"Секционные ворота",category:"gates",label:"ВОРОТА И РОЛЛЕТЫ",desc:"Подбор и заказ воротных систем.",symbol:"▥"}
+];
+
+let cart = [];
+let activeCategory = "all";
+
+const productGrid = document.getElementById("productGrid");
+const searchInput = document.getElementById("searchInput");
+const emptyState = document.getElementById("emptyState");
+
+function renderProducts(){
+  const query = searchInput.value.trim().toLowerCase();
+  const filtered = products.filter(p =>
+    (activeCategory === "all" || p.category === activeCategory) &&
+    (p.name + " " + p.desc + " " + p.label).toLowerCase().includes(query)
+  );
+
+  productGrid.innerHTML = filtered.map(p => `
+    <article class="product-card">
+      <div class="product-art">
+        <span class="art-tag">${p.label}</span>
+        <span class="art-shape">${p.symbol}</span>
+      </div>
+      <div class="product-info">
+        <span class="product-category">${p.label}</span>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="product-bottom">
+          <span class="product-price">Цена по запросу</span>
+          <button class="add-button" data-add="${p.id}" aria-label="Добавить ${p.name}">+</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  emptyState.hidden = filtered.length > 0;
+}
+
+function setCategory(category){
+  activeCategory = category;
+  document.querySelectorAll("[data-category]").forEach(el => {
+    el.classList.toggle("active", el.dataset.category === category);
+  });
+  renderProducts();
+}
+
+document.querySelectorAll(".category-card,.filter").forEach(button => {
+  button.addEventListener("click", () => {
+    setCategory(button.dataset.category);
+    document.getElementById("featured").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+searchInput.addEventListener("input", renderProducts);
+
+productGrid.addEventListener("click", e => {
+  const button = e.target.closest("[data-add]");
+  if(!button) return;
+  const product = products.find(p => p.id === Number(button.dataset.add));
+  const existing = cart.find(item => item.id === product.id);
+  if(existing) existing.qty++;
+  else cart.push({...product,qty:1});
+  updateCart();
+  openCart();
+});
+
+const drawer = document.getElementById("cartDrawer");
+const overlay = document.getElementById("cartOverlay");
+
+function openCart(){
+  drawer.classList.add("open");
+  overlay.classList.add("open");
+}
+function closeCart(){
+  drawer.classList.remove("open");
+  overlay.classList.remove("open");
+}
+document.getElementById("openCart").addEventListener("click",openCart);
+document.getElementById("closeCart").addEventListener("click",closeCart);
+overlay.addEventListener("click",closeCart);
+
+function updateCart(){
+  const count = cart.reduce((sum,item)=>sum+item.qty,0);
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("drawerCount").textContent = count;
+
+  const container = document.getElementById("cartItems");
+  if(!cart.length){
+    container.innerHTML = '<div class="cart-empty">Корзина пока пуста.<br>Добавьте товары из каталога.</div>';
+    return;
+  }
+
+  container.innerHTML = cart.map(item=>`
+    <div class="cart-item">
+      <div><b>${item.name}</b><small>${item.label} · Цена по запросу</small></div>
+      <div class="quantity">
+        <button data-minus="${item.id}">−</button>
+        <b>${item.qty}</b>
+        <button data-plus="${item.id}">+</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("cartItems").addEventListener("click",e=>{
+  const plus = e.target.closest("[data-plus]");
+  const minus = e.target.closest("[data-minus]");
+  if(plus){
+    const item=cart.find(p=>p.id===Number(plus.dataset.plus));
+    if(item)item.qty++;
+  }
+  if(minus){
+    const item=cart.find(p=>p.id===Number(minus.dataset.minus));
+    if(item)item.qty--;
+    cart=cart.filter(p=>p.qty>0);
+  }
+  updateCart();
+});
+
+document.getElementById("checkoutButton").addEventListener("click",()=>{
+  if(!cart.length){
+    alert("Сначала добавьте товары в корзину.");
+    return;
+  }
+  const lines=cart.map(item=>`• ${item.name} — ${item.qty} шт.`).join("\n");
+  const message=`Здравствуйте! Хочу уточнить цену и наличие товаров:\n\n${lines}\n\nПрошу связаться со мной для подтверждения заказа.`;
+  const url="https://t.me/solei3337?text="+encodeURIComponent(message);
+  window.open(url,"_blank");
+});
+
+document.getElementById("menuToggle").addEventListener("click",()=>{
+  document.getElementById("nav").classList.toggle("open");
+});
+document.querySelectorAll(".nav a").forEach(a=>{
+  a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open"));
+});
+
+renderProducts();
+updateCart();
