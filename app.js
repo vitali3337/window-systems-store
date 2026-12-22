@@ -14,6 +14,9 @@ const products = [
   {id:19,name:"Петли для москитной сетки",category:"screens",label:"ФУРНИТУРА",desc:"Петли для открывающихся москитных сеток.",symbol:"⚙",image:"images/screens/accessories/petli.png"},
   {id:20,name:"Шнур закаточный",category:"screens",label:"КОМПЛЕКТУЮЩИЕ",desc:"Резиновый шнур для крепления полотна в профиле.",symbol:"〰",image:"images/screens/accessories/shnur.jpg"},
   {id:21,name:"Полотно москитное",category:"screens",label:"МОСКИТНЫЕ СЕТКИ",desc:"Стекловолоконное полотно для изготовления москитных сеток.",symbol:"▦",image:"images/screens/accessories/polotno.png"},
+
+  {id:22,name:"Профиль алюминиевый для москитной сетки 10×20 мм",category:"screens",label:"ПРОФИЛЬ 10×20",desc:"Алюминиевый профиль для изготовления рамочных москитных сеток.",symbol:"▥",image:"images/screens/accessories/profil-10x20.png"},
+  {id:23,name:"Ручка для москитной сетки ETEM",category:"screens",label:"ET 081454.01",desc:"Белая пластиковая ручка с двумя отверстиями для крепления саморезами.",symbol:"⌑",image:"images/screens/accessories/ruchka-etem.png"},
   {id:9,name:"Подоконник ПВХ",category:"sills",label:"ПОДОКОННИКИ",desc:"Размеры, декоры и комплектующие под заказ.",symbol:"▱"},
   {id:10,name:"Отлив оконный",category:"flashings",label:"ОТЛИВЫ",desc:"Оконные отливы и аксессуары.",symbol:"⌁"},
   {id:11,name:"Окна WDS",category:"doors",label:"ОКНА И ДВЕРИ",desc:"Изготовление оконных конструкций под заказ.",symbol:"▣"},
