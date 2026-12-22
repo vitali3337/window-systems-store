@@ -136,8 +136,8 @@ document.getElementById("checkoutButton").addEventListener("click",()=>{
   }
   const lines=cart.map(item=>`• ${item.name} — ${item.qty} шт.`).join("\n");
   const message=`Здравствуйте! Хочу уточнить цену и наличие товаров:\n\n${lines}\n\nПрошу связаться со мной для подтверждения заказа.`;
-  const url="https://t.me/solei3337?text="+encodeURIComponent(message);
-  window.open(url,"_blank");
+  const url="https://t.me/share/url?url=https%3A%2F%2Fvitali3337.github.io%2Fwindow-systems-store%2F&text="+encodeURIComponent(message);
+  window.location.href = url;
 });
 
 document.getElementById("menuToggle").addEventListener("click",()=>{

@@ -26,6 +26,7 @@
 
     <nav class="nav" id="nav">
       <a href="#catalog">Каталог</a>
+      <a href="#macoCalculator">MACO</a>
       <a href="#profiles">Профили WDS</a>
       <a href="#services">Услуги</a>
       <a href="#delivery">Доставка</a>
@@ -62,28 +63,13 @@
         </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="visual-orbit orbit-one"></div>
-        <div class="visual-orbit orbit-two"></div>
-        <div class="visual-label label-top">WINDOW TECHNOLOGY <span>✳</span></div>
-        <div class="window-scene">
-          <div class="window-shadow"></div>
-          <div class="window-frame">
-            <div class="window-glass">
-              <div class="glass-shine"></div>
-              <div class="glass-reflection"></div>
-            </div>
-            <div class="window-divider"></div>
-            <div class="window-handle"><i></i></div>
-            <div class="frame-depth"></div>
-          </div>
-          <div class="profile-chip">
-            <span class="chip-dot"></span>
-            <span><b>WDS SYSTEM</b><small>ENGINEERED FOR COMFORT</small></span>
-          </div>
+      <div class="hero-visual sphere-hero">
+        <div class="sphere-heading">INTERACTIVE 3D CATALOG <span>✳</span></div>
+        <div id="sphereStage" class="sphere-stage">
+          <div class="sphere-loading">ЗАГРУЗКА 3D-КАТАЛОГА...</div>
         </div>
-        <div class="visual-label label-bottom">DESIGNED FOR EVERY DETAIL <span>↗</span></div>
-        <div class="visual-index">01 <span>/</span> 08</div>
+        <div class="sphere-hint">ВРАЩАЙТЕ СФЕРУ · НАЖМИТЕ НА ТОВАР</div>
+        <div class="visual-index">01 <span>/</span> 12</div>
       </div>
       <div class="hero-bottom-line"></div>
     </section>
@@ -233,6 +219,10 @@
     </div>
   </aside>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="sphere.js"></script>
   <script src="app.js"></script>
+  <script src="maco.js"></script>
+
 </body>
 </html>
