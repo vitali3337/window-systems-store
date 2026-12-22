@@ -102,3 +102,24 @@
   .maco-form,.maco-result{padding:23px}
   .maco-price{font-size:49px}
 }
+
+
+/* PRODUCT PHOTOS */
+.product-art.has-photo{
+  background:#fff;
+  padding:12px;
+}
+.product-art.has-photo:after{
+  display:none;
+}
+.product-photo{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  position:relative;
+  z-index:1;
+}
+.product-art.has-photo .art-tag{
+  z-index:2;
+}

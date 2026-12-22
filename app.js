@@ -3,13 +3,17 @@ const products = [
   {id:2,name:"Петли и механизмы",category:"hardware",label:"ФУРНИТУРА",desc:"Комплектующие для оконных систем.",symbol:"⚙"},
   {id:3,name:"Замки и запорные элементы",category:"hardware",label:"ФУРНИТУРА",desc:"Запорные механизмы и элементы фиксации.",symbol:"▣"},
   {id:4,name:"Уплотнительная резина",category:"hardware",label:"КОМПЛЕКТУЮЩИЕ",desc:"Уплотнители для окон и дверей.",symbol:"〰"},
-  {id:5,name:"Профиль WDS 5 камер",category:"profiles",label:"WDS SYSTEM",desc:"Профильная система. Характеристики уточняются.",symbol:"▤"},
-  {id:6,name:"Профиль WDS 6 камер",category:"profiles",label:"WDS SYSTEM",desc:"Профильная система. Характеристики уточняются.",symbol:"▥"},
+  {id:5,name:"Профиль WDS 5 камер",category:"profiles",label:"WDS SYSTEM",desc:"Профильная система WDS 5S.",symbol:"▤",image:"images/wds/profiles/wds-5s.webp"},
+  {id:6,name:"Профиль WDS 6 камер",category:"profiles",label:"WDS SYSTEM",desc:"Профильная система WDS 6S.",symbol:"▥",image:"images/wds/profiles/wds-6s.webp"},
+  {id:13,name:"Профиль WDS 7 камер",category:"profiles",label:"WDS SYSTEM",desc:"Профильная система WDS 7S.",symbol:"▥",image:"images/wds/profiles/wds-7s.webp"},
+  {id:14,name:"Профиль WDS 8 камер",category:"profiles",label:"WDS SYSTEM",desc:"Профильная система WDS 8S.",symbol:"▥",image:"images/wds/profiles/wds-8s.webp"},
   {id:7,name:"Москитная сетка",category:"screens",label:"МОСКИТНЫЕ СЕТКИ",desc:"Изготовление по размерам проёма.",symbol:"▦"},
   {id:8,name:"Комплектующие для сеток",category:"screens",label:"АКСЕССУАРЫ",desc:"Полотно, профиль, уголки и крепления.",symbol:"▧"},
   {id:9,name:"Подоконник ПВХ",category:"sills",label:"ПОДОКОННИКИ",desc:"Размеры, декоры и комплектующие под заказ.",symbol:"▱"},
   {id:10,name:"Отлив оконный",category:"flashings",label:"ОТЛИВЫ",desc:"Оконные отливы и аксессуары.",symbol:"⌁"},
   {id:11,name:"Окна WDS",category:"doors",label:"ОКНА И ДВЕРИ",desc:"Изготовление оконных конструкций под заказ.",symbol:"▣"},
+  {id:15,name:"Дверная система WDS 60 мм",category:"doors",label:"WDS DOOR SYSTEM",desc:"Профиль дверной системы WDS 60 мм.",symbol:"▣",image:"images/wds/doors/wds-door-60.png"},
+  {id:16,name:"Дверная система WDS 70 мм",category:"doors",label:"WDS DOOR SYSTEM",desc:"Профиль дверной системы WDS 70 мм.",symbol:"▣",image:"images/wds/doors/wds-door-70.png"},
   {id:12,name:"Секционные ворота",category:"gates",label:"ВОРОТА И РОЛЛЕТЫ",desc:"Подбор и заказ воротных систем.",symbol:"▥"}
 ];
 
@@ -29,9 +33,10 @@ function renderProducts(){
 
   productGrid.innerHTML = filtered.map(p => `
     <article class="product-card">
-      <div class="product-art">
-        <span class="art-tag">${p.label}</span>
-        <span class="art-shape">${p.symbol}</span>
+      <div class="product-art ${p.image ? "has-photo" : ""}">
+        ${p.image
+          ? `<img class="product-photo" src="${p.image}" alt="${p.name}" loading="lazy"><span class="art-tag">${p.label}</span>`
+          : `<span class="art-tag">${p.label}</span><span class="art-shape">${p.symbol}</span>`}
       </div>
       <div class="product-info">
         <span class="product-category">${p.label}</span>
